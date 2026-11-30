@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
 import { defaultMetadata, getRobotsMetadata } from "@/lib/seo";
-import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,7 +35,6 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-[var(--page-bg)] text-[var(--text)]`}
       >
-        <GoogleAnalytics />
         <Providers>{children}</Providers>
       </body>
     </html>
