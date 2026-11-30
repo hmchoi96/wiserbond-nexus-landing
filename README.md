@@ -21,7 +21,8 @@ triggers the production deployment. Preview access may require Vercel sign-in.
 - `src/lib/site.ts`: product working name, legal operator, setup URL and site origin.
 - `NEXT_PUBLIC_SITE_URL`: canonical marketing-site origin; defaults to
   `https://www.wiserbond.com`. Changing it does not configure DNS or migrate hosting.
-- `NEXT_PUBLIC_GA_ID`: optional existing analytics integration.
+- No analytics or advertising scripts. Wibee's privacy notice states that its pages
+  have none; keep it that way unless that notice is updated first.
 - `NEXT_PUBLIC_ROBOTS=noindex`: opt out of indexing in a preview environment.
 
 ## Agent-facing discovery
