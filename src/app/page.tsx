@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import HostIcon, { type HostIconName } from "@/components/landing/HostIcon";
 import { ArrowUpRight, ArrowRight, GitBranch, Fingerprint, ReceiptText, ShieldCheck, KeyRound, Trash2 } from "lucide-react";
 import MemoryPreview from "@/components/landing/MemoryPreview";
 import Nav from "@/components/site/Nav";
@@ -15,11 +15,11 @@ export const metadata: Metadata = {
   openGraph: { title: SITE.defaultTitle, description: SITE.defaultDescription },
   twitter: { title: SITE.defaultTitle, description: SITE.defaultDescription },
 };
-const hosts = [
+const hosts: { name: string; icon: HostIconName; terminal?: boolean; type: string; guide: string }[] = [
   { name: "ChatGPT", icon: "chatgpt", type: "Chat app", guide: "Connect ChatGPT" },
   { name: "Claude", icon: "claude", type: "Chat app", guide: "Connect Claude" },
   { name: "Cursor", icon: "cursor", type: "Code editor", guide: "Connect Cursor" },
-  { name: "Claude Code", icon: "claude", type: "Coding agent", guide: "Connect Claude Code" },
+  { name: "Claude Code", icon: "claude", terminal: true, type: "Coding agent", guide: "Connect Claude Code" },
 ];
 export default function Page() {
   const schema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: PRODUCT_NAME, applicationCategory: "ProductivityApplication", operatingSystem: "Web", url: SITE.baseUrl, description: BRAND.product, provider: { "@type": "Organization", name: COMPANY_NAME, url: SITE.baseUrl } };
@@ -28,7 +28,6 @@ export default function Page() {
     <main id="main-content" className="v2-main">
       <section className="v2-hero v2-wrap">
         <div>
-          <p className="v2-pill-tag">Your context, ready for the next app.</p>
           <h1>Stop <span className="wibee-keep-word">re-explaining</span> yourself to every AI app.</h1>
           <p className="v2-lead">Your decisions, the reasons behind them, and where you left off. Wibee keeps that context available to your next connected agent.</p>
           <div className="v2-actions">
@@ -40,7 +39,7 @@ export default function Page() {
             <li><Trash2 size={15} aria-hidden="true" />Delete memories</li>
             <li><ShieldCheck size={15} aria-hidden="true" />Choose what to save</li>
           </ul>
-          <p className="v2-caption">Early access · Cloud-hosted, with you in control.</p>
+          <p className="v2-caption wibee-hero-note">Early access · Cloud-hosted, with you in control.</p>
         </div>
         <MemoryPreview />
       </section>
@@ -73,7 +72,7 @@ export default function Page() {
         <div className="v2-section-heading"><h2>Your apps.<br />A shared starting point.</h2><p>Keep using the tools you like. Choose an app below for its connection steps.</p></div>
         <div className="v2-hosts">
           {hosts.map(host=><a key={host.name} href={WIBEE_SETUP_URL} className="wibee-host-card" aria-label={host.guide}>
-            <div className="wibee-host-top"><Image src={`/brand/hosts/${host.icon}.svg`} alt="" width={36} height={36} unoptimized /><span>{host.type}</span></div>
+            <div className="wibee-host-top"><HostIcon icon={host.icon} terminal={host.terminal} size={36} /><span>{host.type}</span></div>
             <h3>{host.name}</h3><span className="wibee-host-link">Connection guide <ArrowUpRight size={16} aria-hidden="true" /></span>
           </a>)}
         </div>
