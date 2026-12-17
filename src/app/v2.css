@@ -97,19 +97,6 @@
   transform: rotate(-1deg);
   padding: 0 24px 18px;
 }
-.v2-window-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 9px;
-  letter-spacing: 0.13em;
-  color: var(--text-secondary);
-  height: 50px;
-}
-.v2-dots {
-  letter-spacing: 4px;
-  color: #9baac7;
-}
 .v2-note {
   background: var(--surface);
   border: 1px solid var(--brand-border);
@@ -149,23 +136,6 @@
   display: flex;
   gap: 6px;
   align-items: center;
-}
-.v2-memory-center {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 26px 8px;
-  color: var(--brand);
-}
-.v2-memory-center strong {
-  font-size: 16px;
-  font-weight: 500;
-}
-.v2-memory-center div > span {
-  display: block;
-  font-size: 10px;
-  color: var(--text-secondary);
-  margin-top: 3px;
 }
 .v2-recall {
   background: #f8f9fc;
@@ -435,7 +405,6 @@ footer a:focus-visible {
 .v2-demo-tabs button:focus-visible, .v2-demo-panel:focus-visible, .v2-faq summary:focus-visible, nav button:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 .v2-demo-panel { min-height: 390px; }
 .v2-demo-status { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-.v2-demo-arrow { margin-left: auto; opacity: .65; }
 .v2-demo-answer { line-height: 1.75; color: var(--text); font-size: 14px !important; min-height: 74px; }
 .v2-demo-detail { margin: 16px 5px 0; color: var(--text-secondary); font-size: 11px; line-height: 1.7; }
 .v2-faq { border-top: 1px solid var(--border-soft); }
@@ -478,8 +447,6 @@ footer a:focus-visible {
 .v2-button { background: var(--honey); color: var(--brand); font-weight: 600; }
 .v2-button:hover { background: var(--honey-deep); }
 .v2-memory { background: var(--honey-soft); border-color: var(--honey-line); border-radius: 24px; box-shadow: 0 24px 60px #ffc23d40; transform: rotate(-1.5deg); }
-.v2-window-bar { letter-spacing: 0; font-size: 12px; font-weight: 600; color: var(--brand); }
-.v2-dots { color: var(--honey-deep); }
 .v2-demo-tabs { background: #ffe7a3; border-radius: 12px; }
 .v2-demo-tabs button { border-radius: 9px; }
 .v2-note, .v2-recall { background: #fff; border-color: var(--honey-line); border-radius: 16px; }
@@ -522,9 +489,8 @@ footer a:focus-visible {
 .v2-agent-intro { border-bottom: 0; }
 .v2-demo-panel { min-height: 350px; }
 .v2-demo-answer { min-height: 60px; }
-.v2-note-label, .v2-note-label > span, .v2-note-meta, .v2-memory-center div > span, .v2-demo-detail, .v2-example-label { font-size: 12px; line-height: 1.6; }
+.v2-note-label, .v2-note-label > span, .v2-note-meta, .v2-demo-detail, .v2-example-label { font-size: 12px; line-height: 1.6; }
 .v2-note-label { flex-wrap: wrap; }
-.v2-window-bar { gap: 12px; }
 .v2-demo-tabs button { font-size: 12px; }
 @media(max-width:900px) { .v2-hosts { grid-template-columns: repeat(2,1fr); } .wibee-control-grid { gap: 35px; } .wibee-host-card { padding: 22px; } }
 @media(max-width:640px) { .v2-main .v2-section { padding-top: 52px; padding-bottom: 52px; } .v2-hero { padding-top: 42px; padding-bottom: 52px; } .v2-hero h1 { font-size: 42px; } .v2-memory { transform: none; } .wibee-control-grid { grid-template-columns: 1fr; gap: 38px; } .wibee-host-card { padding: 18px; } .wibee-host-top { align-items: start; flex-direction: column; } .v2-cta { margin-bottom: 0; } .v2-note > p { font-size: 20px; } }
@@ -563,3 +529,14 @@ ol.v2-steps { padding: 0; list-style: none; }
 @media(max-width:900px) { .wibee-proof-list { grid-template-columns: 1fr; gap: 28px; } }
 .wibee-flow-section { scroll-margin-top: 80px; }
 .v2-main h2 { text-wrap: balance; }
+
+/* PR3: a flat, quieter demo card. Motion only answers a tab change. */
+.v2-memory { transform: none; border-radius: 20px; padding-top: 6px; box-shadow: 0 1px 2px rgba(5, 31, 91, 0.04), 0 16px 40px rgba(5, 31, 91, 0.07); }
+.v2-demo-panel { min-height: 0; }
+.wibee-demo-view { min-height: 376px; animation: wibee-view-in 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes wibee-view-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.wibee-handoff > span { opacity: 0.5; transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+.wibee-handoff > span[data-active="true"] { opacity: 1; }
+.v2-demo-tabs button { transition: background-color 150ms ease-out, color 150ms ease-out; }
+@media(max-width:640px) { .wibee-demo-view { min-height: 392px; } }
+@media(prefers-reduced-motion:reduce) { .wibee-demo-view { animation: none; } .wibee-handoff > span, .v2-demo-tabs button { transition: none; } }
