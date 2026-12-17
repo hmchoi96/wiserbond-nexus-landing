@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Instrument_Sans } from "next/font/google";
 import HostIcon, { type HostIconName } from "@/components/landing/HostIcon";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import WaggleHero from "@/components/landing/WaggleHero";
+import HandoffExample from "@/components/landing/HandoffExample";
 import Nav from "@/components/site/Nav";
 import Footer from "@/components/site/Footer";
 import { WIBEE_SETUP_URL, BRAND, SITE, PRODUCT_NAME, COMPANY_NAME } from "@/lib/site";
@@ -69,15 +69,14 @@ export default function Page() {
         <section className="wh-hero" aria-labelledby="hero-title">
           <div className="wh-wrap wh-hero-layout">
             <div className="wh-hero-copy">
-              <h1 id="hero-title">Pick up where<br /> you left off.</h1>
-              <p className="wh-lead">Wibee gives your AI apps a shared memory. Save a decision in ChatGPT and pick it up in Claude Code with the reason still attached.</p>
+              <h1 id="hero-title">Switch AI apps.<br /> Skip the recap.</h1>
+              <p className="wh-lead">Save decisions in one AI app. Ask another to look them up in Wibee and keep working without explaining them again.</p>
               <div className="wh-actions">
                 <a className="wh-button" href={WIBEE_SETUP_URL}>Connect your first app <ArrowUpRight size={17} aria-hidden="true" /></a>
                 <a className="wh-link" href="#how-it-works">How it works</a>
               </div>
-              <p className="wh-fine">Early access · Cloud-hosted</p>
             </div>
-            <WaggleHero />
+            <HandoffExample />
           </div>
         </section>
 
