@@ -26,7 +26,7 @@ export default function Nav({ tone = "default" }: { tone?: "default" | "honey" }
           {nav.map((item) => <Link key={item.label} href={item.href} className="hover:underline underline-offset-4">{item.label}</Link>)}
         </div>
         <div className="flex items-center gap-2">
-          <a href={WIBEE_SETUP_URL} className={`inline-flex items-center gap-2 rounded-full font-semibold whitespace-nowrap min-h-11 ${honey ? "bg-[var(--brand)] text-[var(--honey)] hover:bg-[#0A2C78]" : "bg-[var(--honey)] text-[var(--brand)] hover:bg-[var(--honey-deep)]"} px-4 py-2.5 sm:px-5 sm:py-3 text-sm`}>Get started <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a href={WIBEE_SETUP_URL} className={`inline-flex items-center gap-2 rounded-full font-semibold whitespace-nowrap min-h-11 ${honey ? "bg-[var(--brand)] text-[var(--honey)] hover:bg-[#0A2C78]" : "bg-[var(--honey)] text-[var(--brand)] hover:bg-[var(--honey-deep)]"} px-4 py-2.5 sm:px-5 sm:py-3 text-sm`}><span>Connect<span className="hidden sm:inline"> your first app</span></span><ArrowUpRight size={15} aria-hidden="true" /></a>
           <button type="button" className="lg:hidden rounded-md p-2.5 min-h-11 min-w-11 text-[var(--brand)]" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
       </div>
