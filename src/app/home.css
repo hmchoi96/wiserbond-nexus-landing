@@ -107,17 +107,12 @@
   border-radius: 0 6px 6px 0;
 }
 .wh-handoff-result p { color: var(--wh-ink2); font-size: 14px; }
-.wh-handoff-form {
-  max-width: 265px;
-  margin-top: 10px;
-  padding: 9px 10px;
-  border: 1px solid #D2D9E7;
-  border-radius: 6px;
-  background: #fff;
-  font-size: 14px;
-}
-.wh-handoff-form strong { display: block; margin-bottom: 6px; font-weight: 650; }
-.wh-handoff-form span { display: flex; align-items: center; gap: 7px; color: var(--wh-ink2); }
+.wh-handoff-done { margin-top: 10px; font-size: 14px; }
+.wh-handoff-file { display: inline-flex; align-items: center; gap: 6px; color: var(--wh-navy); }
+.wh-handoff-file code { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 13px; }
+.wh-handoff-done ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 4px; }
+.wh-handoff-done li { display: flex; align-items: center; gap: 7px; color: var(--wh-ink2); }
+.wh-handoff-done li svg { flex: none; color: var(--wh-navy); }
 
 /* Bands */
 .wh-band { padding: 88px 0; }

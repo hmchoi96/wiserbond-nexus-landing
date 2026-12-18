@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, Mail } from "lucide-react";
+import { ArrowDown, Check, FileCode2 } from "lucide-react";
 import HostIcon from "./HostIcon";
 
 export default function HandoffExample() {
@@ -22,9 +22,12 @@ export default function HandoffExample() {
         <p>“Build the waitlist we planned. Check Wibee first.”</p>
         <div className="wh-handoff-result">
           <p>Plan found in Wibee. The form only needs an email.</p>
-          <div className="wh-handoff-form">
-            <strong>Join the waitlist</strong>
-            <span><Mail size={15} aria-hidden="true" /> Email address</span>
+          <div className="wh-handoff-done">
+            <span className="wh-handoff-file"><FileCode2 size={15} aria-hidden="true" /><code>waitlist-form.tsx</code></span>
+            <ul>
+              <li><Check size={15} aria-hidden="true" />Built with one email field</li>
+              <li><Check size={15} aria-hidden="true" />No name or company fields</li>
+            </ul>
           </div>
         </div>
       </div>
