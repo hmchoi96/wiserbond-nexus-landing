@@ -497,7 +497,6 @@ footer a:focus-visible {
 @media(prefers-reduced-motion:reduce) { .wibee-host-card { transition: none; } .wibee-host-card:hover { transform: none; } }
 
 /* Keep the handoff visible before interacting, including narrow screens. */
-.wibee-keep-word { white-space: nowrap; }
 .wibee-handoff { display: grid; grid-template-columns: minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr); align-items: center; gap: 6px; padding: 14px 0 20px; color: var(--brand); }
 .wibee-handoff > span { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; min-width: 0; }
 .wibee-handoff img { object-fit: contain; }
@@ -540,3 +539,22 @@ ol.v2-steps { padding: 0; list-style: none; }
 .v2-demo-tabs button { transition: background-color 150ms ease-out, color 150ms ease-out; }
 @media(max-width:640px) { .wibee-demo-view { min-height: 392px; } }
 @media(prefers-reduced-motion:reduce) { .wibee-demo-view { animation: none; } .wibee-handoff > span, .v2-demo-tabs button { transition: none; } }
+
+/* PR4: roadmap. Stage labels say plainly what exists today and what is planned. */
+.wibee-roadmap { padding-top: 64px; }
+.wibee-roadmap-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 44px 0 0; padding: 0; list-style: none; counter-reset: none; }
+.wibee-roadmap-list li { position: relative; padding-top: 26px; border-top: 2px solid var(--border-soft); }
+.wibee-roadmap-list li[data-stage="now"] { border-top-color: var(--honey-deep); }
+.wibee-roadmap-list li[data-stage="early"] { border-top-color: var(--honey); }
+.wibee-roadmap-list li[data-stage="next"], .wibee-roadmap-list li[data-stage="later"] { border-top-style: dashed; }
+.wibee-stage { display: inline-flex; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--brand); border: 1px solid var(--border-soft); }
+.wibee-roadmap-list li[data-stage="now"] .wibee-stage { background: var(--honey); border-color: var(--honey); }
+.wibee-roadmap-list li[data-stage="early"] .wibee-stage { background: var(--honey-soft); border-color: var(--honey-line); }
+.wibee-roadmap-list li[data-stage="next"] .wibee-stage, .wibee-roadmap-list li[data-stage="later"] .wibee-stage { color: var(--text-secondary); }
+.wibee-roadmap-list h3 { margin-top: 16px; }
+.wibee-roadmap-list p { margin-top: 8px; font-size: 15px; line-height: 1.75; color: var(--text-secondary); }
+.v2-cta h2 { text-wrap: balance; }
+@media(max-width:1024px) { .wibee-roadmap-list { grid-template-columns: repeat(2, 1fr); gap: 32px 28px; } }
+@media(max-width:640px) { .wibee-roadmap { padding-top: 44px; } .wibee-roadmap-list { grid-template-columns: 1fr; gap: 26px; } }
+.wibee-h1-line { display: block; }
+@media(min-width:1025px) { .v2-hero { grid-template-columns: 1.12fr 1fr; } .v2-hero h1 { font-size: clamp(44px, 3.8vw, 50px); } }

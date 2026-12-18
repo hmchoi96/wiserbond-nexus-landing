@@ -28,8 +28,8 @@ export default function Page() {
     <main id="main-content" className="v2-main">
       <section className="v2-hero v2-wrap">
         <div>
-          <h1>Stop <span className="wibee-keep-word">re-explaining</span> yourself to every AI app.</h1>
-          <p className="v2-lead">Your decisions, the reasons behind them, and where you left off. Wibee keeps that context available to your next connected agent.</p>
+          <h1><span className="wibee-h1-line">One memory.</span> <span className="wibee-h1-line">One goal.</span> <span className="wibee-h1-line">Every AI you work with.</span></h1>
+          <p className="v2-lead">Wibee is the independent layer where your agents share what they know, work toward the same goals and hand work to each other. It isn’t owned by any one AI company, so it works across them.</p>
           <div className="v2-actions">
             <a className="v2-button" href={WIBEE_SETUP_URL}>Connect your first app <ArrowUpRight size={18} aria-hidden="true" /></a>
             <a className="v2-text-link" href="#how-it-works">See how it works <ArrowRight size={17} aria-hidden="true" /></a>
@@ -42,6 +42,18 @@ export default function Page() {
           <p className="v2-caption wibee-hero-note">Early access. Cloud-hosted service.</p>
         </div>
         <MemoryPreview />
+      </section>
+
+      <section id="roadmap" className="v2-wrap v2-section wibee-roadmap" aria-labelledby="roadmap-title">
+        <div className="wibee-heading-stack"><h2 id="roadmap-title">Where Wibee is going</h2><p>We start with the part every agent needs: a memory it can trust. Everything else is built on top of it.</p></div>
+        <ol className="wibee-roadmap-list">
+          {[
+            ["now", "Available now", "Shared memory", "Decisions, reasons and progress, shared across ChatGPT, Claude, Cursor and Claude Code."],
+            ["early", "Early access", "Goals and handoffs", "A goal tree your agents can follow, and agents passing work directly to each other."],
+            ["next", "Next", "Team spaces", "People and their agents working on shared goals, with roles and permissions you set."],
+            ["later", "Where we’re headed", "Any agent, any interface", "An independent layer any agent can join through APIs, SDKs and connectors. Many people and many AIs, working as one team."],
+          ].map(([key, status, title, body]) => <li key={key} data-stage={key}><span className="wibee-stage">{status}</span><h3>{title}</h3><p>{body}</p></li>)}
+        </ol>
       </section>
 
       <section id="how-it-works" className="wibee-flow-section">
@@ -101,7 +113,7 @@ export default function Page() {
         <div><p>The agent guide covers the tools, memory states, how sources are handled, and what a receipt does and does not prove.</p><div className="v2-agent-links"><Link className="v2-text-link" href="/agents">Agent guide <ArrowRight size={16} aria-hidden="true" /></Link><Link className="v2-text-link" href="/llms.txt">llms.txt <ArrowUpRight size={15} aria-hidden="true" /></Link><Link className="v2-text-link" href="/agent.json">Discovery JSON <ArrowUpRight size={15} aria-hidden="true" /></Link></div></div>
       </section>
       <section className="v2-wrap v2-cta">
-        <h2>Less catching up.<br />More carrying on.</h2>
+        <h2>Today, shared memory.<br />Next, people and agents working as one.</h2>
         <a className="v2-button" href={WIBEE_SETUP_URL}>Connect your first app <ArrowUpRight size={18} aria-hidden="true" /></a>
         <p className="v2-caption">Start with one app. Add another when you need it.</p>
       </section>
