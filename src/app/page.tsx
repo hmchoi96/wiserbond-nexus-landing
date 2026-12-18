@@ -39,60 +39,54 @@ export default function Page() {
             <li><Trash2 size={15} aria-hidden="true" />Delete memories</li>
             <li><ShieldCheck size={15} aria-hidden="true" />Choose what to save</li>
           </ul>
-          <p className="v2-caption wibee-hero-note">Early access · Cloud-hosted, with you in control.</p>
+          <p className="v2-caption wibee-hero-note">Early access. Cloud-hosted service.</p>
         </div>
         <MemoryPreview />
       </section>
 
-      <section id="how-it-works" className="v2-wrap v2-section wibee-proof">
-        <div className="v2-section-heading"><h2>Decisions, with<br />the context attached.</h2><p>Keep the useful part of the conversation, with enough background for the next agent to understand it.</p></div>
-        <div className="v2-controls">
-          {[
-            [GitBranch, "A draft is still a draft.", "Fresh contributions stay temporary. The agent you choose to review and organize memory can mark them as reviewed."],
-            [Fingerprint, "Keep the why. And the where.", "See the source, reason and revision behind a memory, so the next agent has more than a loose fact."],
-            [ReceiptText, "See the memory call.", "Each memory tool call returns a receipt with its result. Check what was read or saved."],
-          ].map(([Icon, title, body]) => {const I = Icon as typeof GitBranch; return <article key={title as string}><I size={26} aria-hidden="true" /><h3>{title as string}</h3><p>{body as string}</p></article>;})}
-        </div>
-      </section>
-
-      <section className="wibee-flow-section">
+      <section id="how-it-works" className="wibee-flow-section">
         <div className="v2-wrap v2-section">
-          <div className="v2-section-heading"><h2>One thread.<br />Room for more agents.</h2><p>Start with one account. Connect the apps you use. Your agents can work from the same memory.</p></div>
-          <div className="v2-steps">
+          <div className="wibee-heading-stack"><h2>How a decision moves between apps</h2><p>Start with one account and connect the apps you use. Each connected agent reads from and adds to the same memory.</p></div>
+          <ol className="v2-steps">
             {[
-              ["01", "Keep the useful bits.", "A connected agent saves a compact decision, preference or progress update, with the reason attached."],
-              ["02", "Give it a once-over.", "Your chosen reviewing agent helps organize new contributions. You can inspect and edit memory in your account."],
-              ["03", "Pick it up elsewhere.", "In another connected app, your next agent can look up the context and carry on."],
-            ].map(([n,t,b])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{b}</p></article>)}
-          </div>
+              ["1", "Save the decision and its reason", "An agent in one connected app saves a short record: what was decided, why, and where things stand. Not the whole conversation."],
+              ["2", "Review it before it settles", "New records start as temporary. The agent you choose as reviewer can mark them reviewed, and you can inspect or edit any record in your account."],
+              ["3", "Continue in another app", "An agent in a different connected app looks up the record and picks up from there."],
+            ].map(([n,t,b])=><li key={n}><span aria-hidden="true">{n}</span><h3>{t}</h3><p>{b}</p></li>)}
+          </ol>
         </div>
       </section>
 
-      <section id="connections" className="v2-wrap v2-section">
-        <div className="v2-section-heading"><h2>Your apps.<br />A shared starting point.</h2><p>Keep using the tools you like. Choose an app below for its connection steps.</p></div>
+      <section id="trust" className="v2-wrap v2-section">
+        <div className="wibee-heading-stack"><h2>Context you can check</h2><p>Each record carries enough for the next agent, and for you, to judge whether it still applies.</p></div>
+        <ul className="wibee-proof-list">
+          {[
+            [GitBranch, "Draft or reviewed", "Every record shows whether it is still a temporary draft or has been reviewed."],
+            [Fingerprint, "Source and reason", "See where a record came from, why it was saved and how it changed across revisions."],
+            [ReceiptText, "A receipt for each call", "Every memory tool call returns a receipt, so you can confirm what was read or saved."],
+          ].map(([Icon, title, body]) => {const I = Icon as typeof GitBranch; return <li key={title as string}><I size={22} aria-hidden="true" /><div><h3>{title as string}</h3><p>{body as string}</p></div></li>;})}
+        </ul>
+      </section>
+
+      <section id="connections" className="v2-wrap v2-section wibee-ruled">
+        <div className="v2-section-heading"><h2>Works with the apps you already use</h2><p>Each app connects a little differently. Pick one to see its current setup steps.</p></div>
         <div className="v2-hosts">
           {hosts.map(host=><a key={host.name} href={WIBEE_SETUP_URL} className="wibee-host-card" aria-label={host.guide}>
             <div className="wibee-host-top"><HostIcon icon={host.icon} terminal={host.terminal} size={36} /><span>{host.type}</span></div>
             <h3>{host.name}</h3><span className="wibee-host-link">Connection guide <ArrowUpRight size={16} aria-hidden="true" /></span>
           </a>)}
         </div>
-        <p className="v2-caption">Choose your app in the setup guide for current instructions.</p>
       </section>
 
       <section id="controls" className="wibee-control-section">
         <div className="v2-wrap v2-section wibee-control-grid">
-          <div><ShieldCheck size={30} aria-hidden="true" /><h2>Your memory.<br />Your call.</h2><p className="v2-agent-copy">Review what is stored. Edit what has changed. Forget what you no longer want to keep.</p><a className="v2-text-link" href="https://wibee.wiserbond.com/account">Open your memory <ArrowUpRight size={17} aria-hidden="true" /></a></div>
-          <div className="wibee-control-list"><div><strong>Choose how to save</strong><p>Automatic, on request, or paused. You can also exclude topics.</p></div><div><strong>Decide who stays connected</strong><p>Authorize an app to use your memory. Revoke its access from your account.</p></div><div><strong>Keep only what matters</strong><p>Wibee stores compact contributions from your agents, rather than copying entire conversations.</p></div></div>
+          <div><ShieldCheck size={30} aria-hidden="true" /><h2>You decide what stays</h2><p className="v2-agent-copy">Review what is stored, edit what has changed and forget what you no longer need.</p><a className="v2-text-link" href="https://wibee.wiserbond.com/account">Open your memory <ArrowUpRight size={17} aria-hidden="true" /></a></div>
+          <div className="wibee-control-list"><div><strong>Choose how to save</strong><p>Automatic, on request, or paused. You can also exclude topics.</p></div><div><strong>Decide who stays connected</strong><p>Authorize an app to use your memory. Revoke its access from your account.</p></div><div><strong>Short records, not transcripts</strong><p>Wibee stores compact contributions from your agents rather than copying whole conversations.</p></div></div>
         </div>
       </section>
 
-      <section className="v2-wrap v2-agent-intro" aria-label="Agent resources">
-        <div><p className="v2-eyebrow">FOR AGENTS AND THEIR BUILDERS</p><h2>Good context.<br />Clear instructions.</h2></div>
-        <div><p>Tools, memory states, source handling and real execution receipts. Everything your agent needs to understand how to work with Wibee.</p><div className="v2-agent-links"><Link className="v2-text-link" href="/agents">Agent guide <ArrowRight size={16} aria-hidden="true" /></Link><Link className="v2-text-link" href="/llms.txt">llms.txt <ArrowUpRight size={15} aria-hidden="true" /></Link><Link className="v2-text-link" href="/agent.json">Discovery JSON <ArrowUpRight size={15} aria-hidden="true" /></Link></div></div>
-      </section>
-
       <section id="questions" className="v2-wrap v2-section v2-faq">
-        <h2>A few good questions.</h2>
+        <h2>Questions</h2>
         <div className="v2-faq-list">
           <details><summary>Is Wibee another chat app?</summary><p>No. It is shared memory for the agents you already use. A person connects the apps and manages permissions; the connected agents read and contribute context.</p></details>
           <details><summary>Will every app remember automatically?</summary><p>Each app has its own setup and permissions. Connecting an app does not guarantee that its agent will recall or save memory on every turn. Follow the app’s setup guide and verify a real memory call. A receipt shows that a call happened; it does not guarantee future recall or prove the memory itself is true.</p></details>
@@ -101,10 +95,15 @@ export default function Page() {
           <details><summary>Can I change my mind?</summary><p>Yes. Inspect and edit your memory, view revisions, forget records, pause capture or revoke a connected app from your account.</p></details>
         </div>
       </section>
+
+      <section className="v2-wrap v2-agent-intro wibee-ruled" aria-labelledby="for-agents">
+        <h2 id="for-agents">For agents and the people who build them</h2>
+        <div><p>The agent guide covers the tools, memory states, how sources are handled, and what a receipt does and does not prove.</p><div className="v2-agent-links"><Link className="v2-text-link" href="/agents">Agent guide <ArrowRight size={16} aria-hidden="true" /></Link><Link className="v2-text-link" href="/llms.txt">llms.txt <ArrowUpRight size={15} aria-hidden="true" /></Link><Link className="v2-text-link" href="/agent.json">Discovery JSON <ArrowUpRight size={15} aria-hidden="true" /></Link></div></div>
+      </section>
       <section className="v2-wrap v2-cta">
         <h2>Less catching up.<br />More carrying on.</h2>
         <a className="v2-button" href={WIBEE_SETUP_URL}>Connect your first app <ArrowUpRight size={18} aria-hidden="true" /></a>
-        <p className="v2-caption">Start with one app. Bring another when you’re ready.</p>
+        <p className="v2-caption">Start with one app. Add another when you need it.</p>
       </section>
     </main>
     <Footer />
