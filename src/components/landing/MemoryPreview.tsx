@@ -4,12 +4,11 @@ import { useId, useState } from "react";
 import Image from "next/image";
 import HostIcon from "./HostIcon";
 import { ArrowRight, Check } from "lucide-react";
-import { PRODUCT_NAME } from "@/lib/site";
 
 const views = [
-  { label: "01 Save", heading: "A decision worth keeping", status: "Temporary", question: "Let's start with the browser version.", answer: "We want to test the workflow before committing to a mobile app.", detail: "A connected agent contributes the decision and its reason." },
-  { label: "02 Review", heading: "The reason stays attached", status: "Reviewed", question: "Browser first. Mobile after the pilot.", answer: "Reviewed by the agent you chose to organize your memory. The original reasoning stays with the decision.", detail: "New contributions and reviewed memory have distinct states." },
-  { label: "03 Continue", heading: "Later, in another app", status: "Recalled", question: "Why did we put the mobile app on hold?", answer: "You chose to test the workflow in a browser first, before investing in a mobile app.", detail: "Another connected agent retrieves the context and continues." },
+  { label: "Save", heading: "A decision worth keeping", status: "Temporary", question: "Let's start with the browser version.", answer: "We want to test the workflow before committing to a mobile app.", detail: "A connected agent contributes the decision and its reason." },
+  { label: "Review", heading: "The reason stays attached", status: "Reviewed", question: "Browser first. Mobile after the pilot.", answer: "Reviewed by the agent you chose to organize your memory. The original reasoning stays with the decision.", detail: "New contributions and reviewed memory have distinct states." },
+  { label: "Continue", heading: "Later, in another app", status: "Recalled", question: "Why did we put the mobile app on hold?", answer: "You chose to test the workflow in a browser first, before investing in a mobile app.", detail: "Another connected agent retrieves the context and continues." },
 ];
 
 export default function MemoryPreview() {
@@ -18,16 +17,12 @@ export default function MemoryPreview() {
   const view = views[selected];
   return (
     <div className="v2-memory" aria-label="Illustrative shared-memory workflow">
-      <div className="v2-window-bar">
-        <span className="v2-dots" aria-hidden="true">● ● ●</span>
-        <span>One thread, two apps</span>
-      </div>
       <div className="wibee-handoff" aria-label="Illustrative handoff from ChatGPT through Wibee to Claude Code">
-        <span><Image src="/brand/hosts/chatgpt.svg" alt="" width={24} height={24} unoptimized /><strong>ChatGPT</strong><small>Save context</small></span>
+        <span data-active={selected === 0}><Image src="/brand/hosts/chatgpt.svg" alt="" width={24} height={24} unoptimized /><strong>ChatGPT</strong><small>Save context</small></span>
         <ArrowRight size={16} aria-hidden="true" />
-        <span><Image src="/brand/wibee-logo.svg" alt="" width={24} height={24} unoptimized /><strong>Wibee</strong><small>Shared memory</small></span>
+        <span data-active={selected === 1}><Image src="/brand/wibee-logo.svg" alt="" width={24} height={24} unoptimized /><strong>Wibee</strong><small>Shared memory</small></span>
         <ArrowRight size={16} aria-hidden="true" />
-        <span><HostIcon icon="claude" terminal size={24} /><strong>Claude Code</strong><small>Continue work</small></span>
+        <span data-active={selected === 2}><HostIcon icon="claude" terminal size={24} /><strong>Claude Code</strong><small>Continue work</small></span>
       </div>
       <div className="v2-demo-tabs" role="tablist" aria-label="Explore the memory workflow">
         {views.map((step, index) => (
@@ -54,26 +49,23 @@ export default function MemoryPreview() {
         ))}
       </div>
       <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${selected}`} tabIndex={0} className="v2-demo-panel">
+        <div key={selected} className="wibee-demo-view">
         <div className="v2-note">
           <div className="v2-note-label">
             <span>{view.heading}</span>
             <span className="v2-demo-status"><Check size={11} aria-hidden="true" />{view.status}</span>
           </div>
           <p>“{view.question}”</p>
-          <div className="v2-note-meta"><span>Example · {selected === 2 ? "Claude Code" : "ChatGPT"}</span><span>Decision + reason</span></div>
-        </div>
-        <div className="v2-memory-center">
-          <Image src="/brand/wibee-logo.svg" alt="" width={30} height={30} unoptimized aria-hidden="true" />
-          <div><strong>{PRODUCT_NAME}</strong><span>Your shared memory</span></div>
-          <ArrowRight size={18} className="v2-demo-arrow" aria-hidden="true" />
+          <div className="v2-note-meta"><span>{selected === 2 ? "Asked in Claude Code" : "Saved from ChatGPT"}</span><span>Decision and reason</span></div>
         </div>
         <div className="v2-recall">
-          <span className="v2-note-label">{selected === 2 ? "Example · Claude Code" : "The why, kept with it"}</span>
+          <span className="v2-note-label">{selected === 2 ? "Answer in Claude Code" : "The why, kept with it"}</span>
           <p className="v2-demo-answer">{view.answer}</p>
         </div>
         <p className="v2-demo-detail">{view.detail}</p>
+        </div>
       </div>
-      <p className="v2-example-label">Illustrative example · Try the tabs to follow the handoff</p>
+      <p className="v2-example-label">Illustrative example. Use the tabs to follow the handoff.</p>
     </div>
   );
 }
