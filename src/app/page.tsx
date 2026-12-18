@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Archivo } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import HostIcon, { type HostIconName } from "@/components/landing/HostIcon";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import WaggleHero from "@/components/landing/WaggleHero";
+import HandoffExample from "@/components/landing/HandoffExample";
 import Nav from "@/components/site/Nav";
 import Footer from "@/components/site/Footer";
 import { WIBEE_SETUP_URL, BRAND, SITE, PRODUCT_NAME, COMPANY_NAME } from "@/lib/site";
 import { canonicalFor } from "@/lib/url";
 import "./home.css";
 
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 
 export const metadata: Metadata = {
   title: { absolute: SITE.defaultTitle },
@@ -63,23 +63,20 @@ const faqs = [
 export default function Page() {
   const schema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: PRODUCT_NAME, applicationCategory: "ProductivityApplication", operatingSystem: "Web", url: SITE.baseUrl, description: BRAND.product, provider: { "@type": "Organization", name: COMPANY_NAME, url: SITE.baseUrl } };
   return (
-    <div className={`${archivo.variable} wh`}>
-      <Nav tone="honey" />
+    <div className={`${instrument.variable} wh`}>
+      <Nav />
       <main id="main-content">
-        <section className="wh-hero wh-honey">
-          <div className="wh-wrap">
-            <div className="wh-hero-top">
-              <h1><span>One memory.</span> <span>One goal.</span> <span>Every AI you work with.</span></h1>
-              <div className="wh-hero-side">
-                <p className="wh-lead">Wibee is the independent layer where your agents share what they know, work toward the same goals and hand work to each other. No single AI company owns it, so it works across all of them.</p>
-                <div className="wh-actions">
-                  <a className="wh-button" href={WIBEE_SETUP_URL}>Connect your first app</a>
-                  <a className="wh-link" href="#how-it-works">See how it works</a>
-                </div>
-                <p className="wh-fine">Early access. Cloud-hosted. You can delete memories or disconnect an app at any time.</p>
+        <section className="wh-hero" aria-labelledby="hero-title">
+          <div className="wh-wrap wh-hero-layout">
+            <div className="wh-hero-copy">
+              <h1 id="hero-title">Switch AI apps.<br /> Skip the recap.</h1>
+              <p className="wh-lead">Save decisions in one AI app. Ask another to look them up in Wibee and keep working without explaining them again.</p>
+              <div className="wh-actions">
+                <a className="wh-button" href={WIBEE_SETUP_URL}>Connect your first app <ArrowUpRight size={17} aria-hidden="true" /></a>
+                <a className="wh-link" href="#how-it-works">How it works</a>
               </div>
             </div>
-            <WaggleHero />
+            <HandoffExample />
           </div>
         </section>
 
@@ -116,7 +113,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="connections" className="wh-honey wh-band" aria-labelledby="connections-title">
+        <section id="connections" className="wh-paper wh-band" aria-labelledby="connections-title">
           <div className="wh-wrap">
             <h2 id="connections-title">Works with the apps you already use</h2>
             <p className="wh-intro">Each app connects a little differently. Open its guide for the current steps.</p>
@@ -171,7 +168,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="wh-honey wh-close" aria-labelledby="close-title">
+        <section className="wh-paper wh-close" aria-labelledby="close-title">
           <div className="wh-wrap">
             <h2 id="close-title"><span>Today, shared memory.</span> <span>Next, people and agents working as one.</span></h2>
             <div className="wh-actions">
