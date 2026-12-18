@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import Image from "next/image";
+import HostIcon from "./HostIcon";
 import { ArrowRight, Check } from "lucide-react";
 import { PRODUCT_NAME } from "@/lib/site";
 
@@ -26,7 +27,7 @@ export default function MemoryPreview() {
         <ArrowRight size={16} aria-hidden="true" />
         <span><Image src="/brand/wibee-logo.svg" alt="" width={24} height={24} unoptimized /><strong>Wibee</strong><small>Shared memory</small></span>
         <ArrowRight size={16} aria-hidden="true" />
-        <span><Image src="/brand/hosts/claude.svg" alt="" width={24} height={24} unoptimized /><strong>Claude Code</strong><small>Continue work</small></span>
+        <span><HostIcon icon="claude" terminal size={24} /><strong>Claude Code</strong><small>Continue work</small></span>
       </div>
       <div className="v2-demo-tabs" role="tablist" aria-label="Explore the memory workflow">
         {views.map((step, index) => (
